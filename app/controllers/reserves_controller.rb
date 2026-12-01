@@ -49,14 +49,16 @@ class ReservesController < ApplicationController
 
   def add_item
     respond_to do |format|
-      format.js do
+      format.turbo_stream do
         if params[:sw] == 'false'
           @item = {}
         elsif params[:sw] == 'true'
           item = SearchWorksItem.new(params[:url])
-          render(js: "alert('This does not appear to be a valid item in SearchWorks'); clean_up_loading();") && return unless item.valid?
-
-          @item = item.to_h.with_indifferent_access
+          if item.valid?
+            @item = item.to_h.with_indifferent_access
+          else
+            render turbo_stream: helpers.turbo_stream_action_tag(:alert, message: 'This does not appear to be a valid item in SearchWorks')
+          end
         end
       end
     end
