@@ -13,15 +13,6 @@ gem "puma", ">= 6.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 
-# Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
-gem "turbo-rails"
-
-# Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
-gem "stimulus-rails"
-
-# Build JSON APIs with ease [https://github.com/rails/jbuilder]
-gem "jbuilder"
-
 # Use Redis adapter to run Action Cable in production
 # gem "redis", "~> 4.0"
 
@@ -45,7 +36,6 @@ gem 'cancancan'
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 
-gem 'jquery-rails'
 gem 'nokogiri'
 
 gem 'faraday'
@@ -83,7 +73,6 @@ group :test do
   gem 'capybara', '~> 3.0'
   gem 'selenium-webdriver', '!= 3.13.0'
   gem 'simplecov', require: false
-  gem 'database_cleaner'
   gem 'rails-controller-testing'
 end
 
