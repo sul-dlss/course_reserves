@@ -21,14 +21,11 @@ RSpec.describe "Sending Emails", :js do
     it 'includes all items' do
       visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-      page.find_by_id('sw_url').set('12345')
-      click_link 'add'
-      page.find_by_id('sw_url').set('54321')
-      click_link 'add'
+      add_searchworks_item('12345')
+      add_searchworks_item('54321')
 
       expect do
-        click_button 'Save and SEND request'
-        expect(page).to have_content 'Request sent'
+        save_and_send_request
       end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
       body = ActionMailer::Base.deliveries.last.body.to_s
@@ -43,17 +40,14 @@ RSpec.describe "Sending Emails", :js do
       it 'includes the data about the added item' do
         visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-        page.find_by_id('sw_url').set('12345')
-        click_link 'add'
+        add_searchworks_item('12345')
 
-        click_button 'Save and SEND request'
+        save_and_send_request
 
-        page.find_by_id('sw_url').set('54321')
-        click_link 'add'
+        add_searchworks_item('54321')
 
         expect do
-          click_button 'Save and SEND request'
-          expect(page).to have_content 'Request sent'
+          save_and_send_request
         end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
         body = ActionMailer::Base.deliveries.last.body.to_s
@@ -67,21 +61,17 @@ RSpec.describe "Sending Emails", :js do
       it 'includes the data about the removed item' do
         visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-        page.find_by_id('sw_url').set('12345')
-        click_link 'add'
-        page.find_by_id('sw_url').set('54321')
-        click_link 'add'
+        add_searchworks_item('12345')
+        add_searchworks_item('54321')
 
-        click_button 'Save and SEND request'
-        expect(page).to have_content 'Request sent'
+        save_and_send_request
 
         within(first('.reserve')) do
           click_link '[delete]'
         end
 
         expect do
-          click_button 'Save and SEND request'
-          expect(page).to have_content 'Request sent'
+          save_and_send_request
         end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
         body = ActionMailer::Base.deliveries.last.body.to_s
@@ -93,17 +83,13 @@ RSpec.describe "Sending Emails", :js do
     end
 
     context 'when an item is edited' do
-      # rubocop:disable RSpec/ExampleLength
       it 'includes details about the updated item' do
         visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-        page.find_by_id('sw_url').set('12345')
-        click_link 'add'
-        page.find_by_id('sw_url').set('54321')
-        click_link 'add'
+        add_searchworks_item('12345')
+        add_searchworks_item('54321')
 
-        click_button 'Save and SEND request'
-        expect(page).to have_content 'Request sent'
+        save_and_send_request
 
         within(first('.reserve')) do
           fill_in 'copies', with: 5
@@ -114,8 +100,7 @@ RSpec.describe "Sending Emails", :js do
         page.find('body').click # force input blur
 
         expect do
-          click_button 'Save and SEND request'
-          expect(page).to have_content 'Request sent'
+          save_and_send_request
         end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
         body = ActionMailer::Base.deliveries.last.body.to_s
@@ -125,7 +110,6 @@ RSpec.describe "Sending Emails", :js do
         expect(body).to include('Loan period: 1 day (WAS: 2 hours)')
         expect(body).not_to include('Dogs!') # Item not edited
       end
-      # rubocop:enable RSpec/ExampleLength
     end
   end
 
@@ -142,8 +126,7 @@ RSpec.describe "Sending Emails", :js do
       end
 
       expect do
-        click_button 'Save and SEND request'
-        expect(page).to have_content 'Request sent'
+        save_and_send_request
       end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
       body = ActionMailer::Base.deliveries.last.body.to_s
