@@ -63,6 +63,11 @@ $(document).ready(function(){
   }
 
   togglePartialWorkTextarea();
+
+  // Check validations on page load when the reserve hasn't been sent (or has changed since it was sent)
+  if($("#reserve_form[data-check-validations]").length > 0){
+    check_validations();
+  }
 });
 
 function check_validations(){
@@ -119,3 +124,6 @@ function clean_up_loading() {
 	$("a.add-sw-item").removeClass("disabled-button");
   $("a.add-sw-item").addClass("active-button");
 }
+
+// Called from server-rendered JavaScript responses (reserves/add_item.js.erb), which run in the global scope
+Object.assign(window, { togglePartialWorkTextarea, show_changed, check_validations, check_loan_period, clean_up_loading });

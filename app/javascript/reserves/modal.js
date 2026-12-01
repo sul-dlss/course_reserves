@@ -1,10 +1,6 @@
 // Adapted from https://github.com/projectblacklight/blacklight/blob/master/app/javascript/blacklight/modal.js
 
-Reserves = {};
-
-if (Reserves.modal === undefined) {
-  Reserves.modal = {};
-}
+const Reserves = { modal: {} };
 
 Reserves.modal.modalSelector = '#modal';
 Reserves.modal.containerSelector    = '[data-modal~=container]';
