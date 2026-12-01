@@ -24,8 +24,7 @@ RSpec.describe 'Creating Reserves', :js do
       expect(page).to have_button('Save draft', disabled: false)
       expect(page).to have_button('Save and SEND request', disabled: true)
 
-      page.find_by_id('sw_url').set('12345')
-      click_link 'add'
+      add_searchworks_item('12345')
 
       expect(page).to have_button('Save draft', disabled: false)
       expect(page).to have_button('Save and SEND request', disabled: false)
@@ -41,13 +40,10 @@ RSpec.describe 'Creating Reserves', :js do
     it 'persists items' do
       visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-      page.find_by_id('sw_url').set('12345')
-      click_link 'add'
-      page.find_by_id('sw_url').set('54321')
-      click_link 'add'
+      add_searchworks_item('12345')
+      add_searchworks_item('54321')
 
-      click_button 'Save and SEND request'
-      expect(page).to have_content 'Course Reserves List Request'
+      save_and_send_request
 
       ckeys = Reserve.last.item_list.pluck('ckey')
       expect(ckeys).to eq(%w[12345 54321])
@@ -58,10 +54,8 @@ RSpec.describe 'Creating Reserves', :js do
     it 'allows items to be added and removed' do
       visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-      page.find_by_id('sw_url').set('12345')
-      click_link 'add'
-      page.find_by_id('sw_url').set('54321')
-      click_link 'add'
+      add_searchworks_item('12345')
+      add_searchworks_item('54321')
 
       within('#item_list') do
         expect(page).to have_css('.reserve:not(#add_row)', count: 2)
@@ -82,8 +76,7 @@ RSpec.describe 'Creating Reserves', :js do
     it 'does not allow the same item to be added twice' do
       visit new_reserve_path(comp_key: 'AA-272C,123,456')
 
-      page.find_by_id('sw_url').set('12345')
-      click_link 'add'
+      add_searchworks_item('12345')
 
       within('#item_list') do
         expect(page).to have_css('.reserve:not(#add_row)', count: 1)
