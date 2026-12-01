@@ -1,5 +1,7 @@
 <div class="mb-5">
-	<%= form_with model: @reserve, method: 'patch', html: { id: "reserve_form" } do |f| -%>
+	<%- # Check validations on page load if the reserve hasn't been sent.  This is what allows us to keep sent items disabled until the user changes something in the form.  -%>
+	<%- check_validations = !@reserve.has_been_sent || @reserve.item_list != @reserve.sent_item_list -%>
+	<%= form_with model: @reserve, method: 'patch', html: { id: "reserve_form", data: { check_validations: (true if check_validations) } } do |f| -%>
 		<%= render :partial => "reserves_form", :locals => {:f => f} -%>
 		<%- unless @reserve.disabled -%>
   		<input type="submit" id="save" value="Save draft" class="btn btn-secondary">
@@ -12,9 +14,3 @@
 		<%- end -%>
 	<%- end -%>
 </div>
-<%- # This will check validations on page load if the reserve hasn't been sent.  This is what allows us to keep sent items disabled when until the user changes something in the form.  -%>
-<%- if !@reserve.has_been_sent or (@reserve.has_been_sent and @reserve.item_list != @reserve.sent_item_list) -%>
-  <script type="text/javascript">
-    check_validations();
-  </script>
-<%- end -%>
