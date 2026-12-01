@@ -7,12 +7,10 @@
 
 ## Requirements
 1. Ruby & bundler
-2. nodejs & Yarn
 
 ## Local Installation
 ```
   $ bundle install
-  $ yarn install
   $ bin/rails db:setup
 ```
 
