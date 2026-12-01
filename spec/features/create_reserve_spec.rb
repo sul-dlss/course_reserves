@@ -73,6 +73,20 @@ RSpec.describe 'Creating Reserves', :js do
       end
     end
 
+    it 'alerts when the item is not found in SearchWorks' do
+      allow(SearchWorksItem).to receive(:new).with('99999').and_return(
+        instance_double(SearchWorksItem, valid?: false)
+      )
+      visit new_reserve_path(comp_key: 'AA-272C,123,456')
+
+      page.find_by_id('sw_url').set('99999')
+      accept_alert('This does not appear to be a valid item in SearchWorks') do
+        click_link 'add'
+      end
+
+      expect(page).to have_no_css('#item_list .reserve:not(#add_row)')
+    end
+
     it 'does not allow the same item to be added twice' do
       visit new_reserve_path(comp_key: 'AA-272C,123,456')
 

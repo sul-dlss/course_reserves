@@ -1,3 +1,5 @@
+import { Turbo } from "@hotwired/turbo-rails"
+
 // Things that need to document to be loaded to do.
 $(document).ready(function(){
 	$('#sw_url').on('keypress', function(e) {
@@ -70,7 +72,7 @@ $(document).ready(function(){
   }
 });
 
-function check_validations(){
+export function check_validations(){
 	if($("#reserve_form #libraries").val() == "(select library)" || $("#item_list .reserve:not(#add_row)").length < 1 ){
 	  $("input#send").attr("disabled", "true");
 	  $("input#send").removeClass("active-button");
@@ -83,7 +85,7 @@ function check_validations(){
   }
 }
 
-function togglePartialWorkTextarea() {
+export function togglePartialWorkTextarea() {
   $('.digital-item-type input[name$="[digital_type]"]').change(function() {
     var $textArea = $(this).closest('.digital-item-type').find('textarea[name$="[digital_type_description]"]');
 
@@ -96,11 +98,11 @@ function togglePartialWorkTextarea() {
   });
 }
 
-function show_changed(el){
+export function show_changed(el){
 	el.addClass("changed")
 }
 
-function check_loan_period(){
+export function check_loan_period(){
 	var library = $("select#libraries").children("option:selected").text();
 	$("select.loan-select").each(function(){
 		var select = $(this);
@@ -118,12 +120,15 @@ function check_loan_period(){
 	});
 }
 
-function clean_up_loading() {
+export function clean_up_loading() {
 	$("body").css("cursor", "auto");
 	$("a.add-sw-item").css("cursor", "pointer");
 	$("a.add-sw-item").removeClass("disabled-button");
   $("a.add-sw-item").addClass("active-button");
 }
 
-// Called from server-rendered JavaScript responses (reserves/add_item.js.erb), which run in the global scope
-Object.assign(window, { togglePartialWorkTextarea, show_changed, check_validations, check_loan_period, clean_up_loading });
+// <turbo-stream action="alert" message="..."> shows a message, e.g. when a SearchWorks item can't be found
+Turbo.StreamActions.alert = function() {
+  alert(this.getAttribute("message"));
+  clean_up_loading();
+};
