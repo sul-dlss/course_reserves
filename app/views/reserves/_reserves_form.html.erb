@@ -118,10 +118,10 @@
 				<div class="d-flex align-items-center mt-1">
 					<div class="input-group w-auto">
 						<input class="form-control" type="text" id="sw_url" />
-            <%= link_to("add", { :controller => 'reserves', :action => 'add_item', :format => 'js', :sw => 'true' }, :remote => true, :class => "add-sw-item btn btn-secondary") -%>
+            <%= link_to("add", add_reserves_item_path(sw: 'true'), class: "add-sw-item btn btn-secondary", data: { turbo: true, turbo_stream: true }) -%>
 					</div>
 					<div>
-            &nbsp; - or - <%= link_to("Reserve an item that's not in SearchWorks", { :controller => 'reserves', :action => 'add_item', :format => 'js', :sw => 'false' }, :id=>"add_custom", :remote => true ) %>
+            &nbsp; - or - <%= link_to("Reserve an item that's not in SearchWorks", add_reserves_item_path(sw: 'false'), id: "add_custom", data: { turbo: true, turbo_stream: true }) %>
 					</div>
 				</div>
   		</div>
