@@ -57,6 +57,7 @@ gem 'okcomputer'
 # to be run on machines w/ sqlite3
 group :development, :test do
   gem 'sqlite3', '~> 2.5'
+  gem 'herb', '~> 0.10'
   gem 'rubocop'
   gem 'rubocop-capybara'
   gem 'rubocop-factory_bot'
