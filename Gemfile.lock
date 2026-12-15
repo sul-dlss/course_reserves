@@ -149,6 +149,10 @@ GEM
       faraday (~> 2.0)
     globalid (1.5.0)
       activesupport (>= 6.1)
+    herb (0.11.3)
+    herb (0.11.3-arm64-darwin)
+    herb (0.11.3-x86_64-darwin)
+    herb (0.11.3-x86_64-linux-gnu)
     honeybadger (6.10.3)
       logger
       ostruct
@@ -432,6 +436,7 @@ DEPENDENCIES
   dlss-capistrano
   faraday
   faraday-retry
+  herb (~> 0.10)
   honeybadger
   importmap-rails
   json (< 3)

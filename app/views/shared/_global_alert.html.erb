@@ -1,5 +1,5 @@
 <% if defined?(Settings) && Settings.global_alert && Settings.global_alert.enabled %>
   <div class="global-alert">
-    <%= Settings.global_alert.html.html_safe %>
+    <%= Settings.global_alert.html.html_safe %> <%# herb:disable erb-no-unsafe-raw %>
   </div>
 <% end %>
